@@ -155,14 +155,14 @@ were translated from the locked R model:
 
 The learning rate was adjusted from 0.1 to 0.08 to bring the Python LOOCV
 closest to the R LOOCV. The blinded cohort was not used to choose any
-parameter. The threshold (0.5) and seed (42) were fixed in advance.
+parameter. The threshold (0.5) and seed (27) were fixed in advance.
 
 **Run-to-run variation.** On a blinded cohort of 59 subjects, one subject
 changes sensitivity by about 4 points and specificity by about 3. Refitting
 the final model with seeds 0–99 gives a blinded AUC of mean 0.890
 (SD 0.009, 2.5–97.5th percentile 0.872–0.904). Sensitivity ranged from 20
 to 23 of 26 and specificity from 27 to 30 of 33. The published R result
-(AUC 0.892, 22/26, 30/33) lies near the centre of this range.
+(AUC 0.892, 22/26, 30/33) lies near the center of this range.
 
 ---
 

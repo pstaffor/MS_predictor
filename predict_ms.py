@@ -2,7 +2,7 @@
 predict_ms.py
 ONNX inference for the MS peptide-array classifier.
 
-Companion to train_ms.py. Loads model.onnx (produced by onnxmltools in training)
+Companion to train_ms_gbm.py. Loads model.onnx (produced by onnxmltools in training)
 via onnxruntime, scores test.txt, and — if a valid 'class' column is present —
 writes validation metrics. Handles the MS feature panels (50/60/336) transparently
 because the feature list is read from features_used.txt.
@@ -68,8 +68,7 @@ def onnx_predict_proba(session: rt.InferenceSession, X: np.ndarray) -> np.ndarra
     """
     Run ONNX inference and return a 1-D probability array P(disease).
 
-    XGBoost native ONNX (binary:logistic) emits one output:
-      shape (n,)   — raw sigmoid probabilities
+    GBM export produces [label, proba]; single-output models are also handled
     Some builds emit two outputs (label, proba) or (n, 2) arrays.
     This function normalises all three cases.
     """

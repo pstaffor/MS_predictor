@@ -1,6 +1,6 @@
 """
 predict_ms.py
-ONNX inference for the MS peptide-array classifier — no XGBoost at runtime.
+ONNX inference for the MS peptide-array classifier.
 
 Companion to train_ms.py. Loads model.onnx (produced by onnxmltools in training)
 via onnxruntime, scores test.txt, and — if a valid 'class' column is present —
@@ -8,7 +8,6 @@ writes validation metrics. Handles the MS feature panels (50/60/336) transparent
 because the feature list is read from features_used.txt.
 
   - Loads model.onnx via onnxruntime instead of model.pkl via joblib
-  - XGBoost is no longer a runtime dependency
   - Input is cast to float32 (required by the ONNX graph)
   - Output parsing is robust to 1-D and 2-D ONNX probability arrays
   - Technical replicates (duplicate IDs), if ever present, are averaged to
